@@ -3,380 +3,176 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Instagram Clone</title>
+  <title>Happy Birthday, My Love</title>
   <style>
-    :root {
-      --bg: #fafafa;
-      --surface: #ffffff;
-      --border: #dbdbdb;
-      --text: #262626;
-      --muted: #8e8e8e;
-      --accent: #0095f6;
-      --like: #ed4956;
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
     body {
-      background: var(--bg);
-      color: var(--text);
-    }
-
-    /* Top Nav */
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      height: 60px;
+      min-height: 100vh;
       display: flex;
-      justify-content: center;
-      padding: 0 16px;
-    }
-
-    .nav-inner {
-      width: 100%;
-      max-width: 975px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .logo {
-      font-family: "Brush Script MT", "Segoe Script", cursive;
-      font-size: 30px;
-      text-decoration: none;
-      color: var(--text);
-      line-height: 1;
-    }
-
-    .search {
-      width: 250px;
-      background: #efefef;
-      border: 0;
-      border-radius: 8px;
-      padding: 8px 14px;
-      font-size: 14px;
-      outline: none;
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .icon-btn {
-      background: none;
-      border: 0;
-      cursor: pointer;
-      color: var(--text);
-      display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 4px;
-    }
-
-    .avatar-sm {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      object-fit: cover;
-    }
-
-    /* Layout */
-    .container {
-      max-width: 935px;
-      margin: 24px auto 48px;
-      padding: 0 16px;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 320px;
-      gap: 28px;
-    }
-
-    /* Stories */
-    .stories {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 16px;
-      display: flex;
-      gap: 16px;
-      overflow-x: auto;
-      margin-bottom: 20px;
-    }
-
-    .story {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      min-width: 68px;
-      cursor: pointer;
-    }
-
-    .ring {
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      padding: 2.5px;
-      background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
-    }
-
-    .ring img {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      border: 2px solid var(--surface);
-      object-fit: cover;
-      display: block;
-    }
-
-    .story span {
-      font-size: 12px;
-      max-width: 72px;
+      padding: 20px;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fdfbfb 100%);
       overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      position: relative;
+      color: #4a2334;
     }
 
-    /* Post Card */
-    .post {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      margin-bottom: 20px;
-      overflow: hidden;
-    }
-
-    .post-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 14px;
-    }
-
-    .post-author {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 600;
-      font-size: 14px;
-    }
-
-    .post-author img {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      object-fit: cover;
-    }
-
-    .post-media {
+    .card {
+      position: relative;
+      z-index: 2;
+      max-width: 560px;
       width: 100%;
-      max-height: 560px;
-      object-fit: cover;
-      display: block;
-      background: #eee;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 24px;
+      padding: 40px 32px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(180, 60, 100, 0.2);
+      backdrop-filter: blur(8px);
+      animation: fadeInUp 0.9s ease-out;
     }
 
-    .post-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 14px 6px;
+    .heart {
+      font-size: 48px;
+      display: inline-block;
+      animation: beat 1.3s infinite ease-in-out;
+      margin-bottom: 12px;
     }
 
-    .actions-left {
-      display: flex;
-      gap: 12px;
+    h1 {
+      font-size: clamp(28px, 5vw, 42px);
+      color: #d6336c;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
     }
 
-    .liked svg {
-      fill: var(--like);
-      color: var(--like);
+    .subtitle {
+      font-size: 16px;
+      color: #9c4a68;
+      margin-bottom: 24px;
+      font-weight: 500;
     }
 
-    .saved svg {
-      fill: var(--text);
+    .message {
+      font-size: 17px;
+      line-height: 1.7;
+      color: #5c3345;
+      margin-bottom: 28px;
     }
 
-    .post-body {
-      padding: 0 14px 12px;
-      font-size: 14px;
-      line-height: 1.45;
-    }
-
-    .likes {
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 12px 28px;
+      font-size: 16px;
       font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    .comments {
-      margin-top: 6px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .time {
-      display: block;
-      margin-top: 6px;
-      font-size: 11px;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
-
-    .comment-form {
-      display: flex;
-      border-top: 1px solid #efefef;
-      padding: 10px 14px;
-      gap: 10px;
-    }
-
-    .comment-form input {
-      flex: 1;
-      border: 0;
-      outline: none;
-      font-size: 14px;
-      background: transparent;
-    }
-
-    .comment-form button {
-      border: 0;
-      background: none;
-      color: var(--accent);
-      font-weight: 600;
+      color: #ffffff;
+      background: linear-gradient(135deg, #f06595, #d6336c);
       cursor: pointer;
+      box-shadow: 0 8px 20px rgba(214, 51, 108, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    /* Sidebar */
-    .sidebar {
-      position: sticky;
-      top: 84px;
-      height: fit-content;
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(214, 51, 108, 0.4);
     }
 
-    .profile-row,
-    .suggestion-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-
-    .row-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .avatar-lg {
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      object-fit: cover;
-    }
-
-    .avatar-md {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      object-fit: cover;
-    }
-
-    .title-sm {
-      font-size: 14px;
+    .secret {
+      margin-top: 20px;
+      font-size: 16px;
       font-weight: 600;
+      color: #c2255c;
+      min-height: 24px;
+      opacity: 0;
+      transition: opacity 0.5s ease;
     }
 
-    .sub-sm {
-      font-size: 12px;
-      color: var(--muted);
+    .secret.show {
+      opacity: 1;
     }
 
-    .link-btn {
-      background: none;
-      border: 0;
-      color: var(--accent);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
+    .confetti {
+      position: fixed;
+      top: -12px;
+      width: 10px;
+      height: 14px;
+      border-radius: 2px;
+      opacity: 0.85;
+      animation: fall linear forwards;
+      z-index: 1;
+      pointer-events: none;
     }
 
-    .suggestions-title {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--muted);
-      margin: 18px 0 12px;
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.18); }
     }
 
-    @media (max-width: 860px) {
-      .container {
-        grid-template-columns: 1fr;
-        max-width: 600px;
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
       }
-      .sidebar,
-      .search {
-        display: none;
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(540deg);
       }
     }
   </style>
 </head>
 <body>
-  <header class="navbar">
-    <div class="nav-inner">
-      <a class="logo" href="#">Instagram</a>
-      <input class="search" type="search" placeholder="Search" aria-label="Search" />
-      <nav class="nav-actions" aria-label="Primary">
-        <button class="icon-btn" type="button" title="Home" aria-label="Home">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z" />
-          </svg>
-        </button>
-        <button class="icon-btn" type="button" title="Messages" aria-label="Messages">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M22 2 11 13" />
-            <path d="m22 2-7 20-4-9-9-4Z" />
-          </svg>
-        </button>
-        <img class="avatar-sm" src="https://i.pravatar.cc/150?img=11" alt="Your profile" />
-      </nav>
-    </div>
-  </header>
+  <div class="card">
+    <div class="heart" aria-hidden="true">❤️</div>
+    <h1>Happy Birthday, My Love!</h1>
+    <p class="subtitle">To my wonderful wife</p>
+    <p class="message">
+      Every day with you is my favorite gift. Thank you for filling our home
+      with warmth, laughter, and endless love. May this year bring you all the
+      happiness, peace, and dreams you deserve.
+    </p>
+    <button class="btn" id="celebrateBtn">Celebrate! 🎉</button>
+    <p class="secret" id="secretMsg"></p>
+  </div>
 
-  <main class="container">
-    <section class="feed" aria-label="Feed">
-      <div class="stories">
-        <div class="story"><div class="ring"><img src="https://i.pravatar.cc/150?img=1" alt="alex_j" /></div><span>alex_j</span></div>
-        <div class="story"><div class="ring"><img src="https://i.pravatar.cc/150?img=5" alt="priya.v" /></div><span>priya.v</span></div>
-        <div class="story"><div class="ring"><img src="https://i.pravatar.cc/150?img=8" alt="rohan_99" /></div><span>rohan_99</span></div>
-        <div class="story"><div class="ring"><img src="https://i.pravatar.cc/150?img=9" alt="sneha_k" /></div><span>sneha_k</span></div>
-        <div class="story"><div class="ring"><img src="https://i.pravatar.cc/150?img=12" alt="travel_bug" /></div><span>travel_bug</span></div>
-      </div>
+  <script>
+    const colors = ["#ff6b81", "#feca57", "#48dbfb", "#ff9ff3", "#d6336c", "#1dd1a1"];
+    const secretMsg = document.getElementById("secretMsg");
+    const celebrateBtn = document.getElementById("celebrateBtn");
 
-      <article class="post" data-likes="1245">
-        <div class="post-header">
-          <div class="post-author">
-            <img src="https://i.pravatar.cc/150?img=5" alt="priya.v" />
-            <span>priya.v</span>
-          </div>
-          <button class="icon-btn" type="button" aria-label="More options">•••</button>
-        </div>
-        <img class="post-media" src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=900&auto=format&fit=crop" alt="Sunset over mountains" />
-        <div class="post-actions">
-          <div class="actions-left">
-            <button class="icon-btn like-btn" type="button" aria-label="Like">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z" />
-              </svg>
-            </button>
-            <button class="icon-btn comment-focus-btn" type="button" aria-label="Comment">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M21 15a2 2 0
+    function launchConfetti(count = 40) {
+      for (let i = 0; i < count; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti";
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDuration = (Math.random() * 2.5 + 2.5) + "s";
+        piece.style.animationDelay = (Math.random() * 0.4) + "s";
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 5500);
+      }
+    }
+
+    celebrateBtn.addEventListener("click", () => {
+      launchConfetti(60);
+      secretMsg.textContent = "I love you more with every passing year. Happy Birthday! 💖";
+      secretMsg.classList.add("show");
+    });
+
+    // Gentle confetti burst on page load
+    launchConfetti(25);
+  </script>
+</body>
+</html>
